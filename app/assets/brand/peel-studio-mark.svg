@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="mark-title mark-desc">
+  <title id="mark-title">Peel Studio Mark</title>
+  <desc id="mark-desc">Minimal geometric peeled-layer mark with three stacked rounded cards in Studio Indigo, Studio Surface, and Peel Gold.</desc>
+  <g id="peel-layer-stack">
+    <!-- Back layer: Studio Indigo -->
+    <rect id="layer-back" x="14" y="36" width="74" height="74" rx="16" fill="#4F46E5" stroke="#111827" stroke-width="4"/>
+    <!-- Middle layer: Studio Surface -->
+    <rect id="layer-middle" x="27" y="25" width="74" height="74" rx="16" fill="#FFFFFF" stroke="#111827" stroke-width="4"/>
+    <!-- Front layer: Peel Gold with peeled top-right corner -->
+    <path id="layer-front" d="M 56 14 H 86 L 114 42 V 72 A 16 16 0 0 1 98 88 H 56 A 16 16 0 0 1 40 72 V 30 A 16 16 0 0 1 56 14 Z" fill="#F5B800" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Peeled corner flap -->
+    <path id="layer-peel-flap" d="M 86 14 V 32 Q 86 42 96 42 H 114 Z" fill="#FFFFFF" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

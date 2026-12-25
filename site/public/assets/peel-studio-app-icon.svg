@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-labelledby="app-icon-title app-icon-desc">
+  <title id="app-icon-title">Peel Studio App Icon</title>
+  <desc id="app-icon-desc">Peel Studio 1024x1024 app icon featuring the geometric peeled-layer mark centered with safe-area padding on a Primary Ink background.</desc>
+  <!-- Full-bleed Primary Ink background for iOS Asset Catalog & Web maskable icon compatibility -->
+  <rect id="icon-background" x="0" y="0" width="1024" height="1024" fill="#111827"/>
+  <!-- Centered peeled-layer mark scaled 5.2x with ~18% safe-area margin -->
+  <g id="peel-layer-stack" transform="translate(179.2, 179.2) scale(5.2)">
+    <!-- Back layer: Studio Indigo -->
+    <rect id="layer-back" x="14" y="36" width="74" height="74" rx="16" fill="#4F46E5" stroke="#111827" stroke-width="4"/>
+    <!-- Middle layer: Studio Surface -->
+    <rect id="layer-middle" x="27" y="25" width="74" height="74" rx="16" fill="#FFFFFF" stroke="#111827" stroke-width="4"/>
+    <!-- Front layer: Peel Gold with peeled top-right corner -->
+    <path id="layer-front" d="M 56 14 H 86 L 114 42 V 72 A 16 16 0 0 1 98 88 H 56 A 16 16 0 0 1 40 72 V 30 A 16 16 0 0 1 56 14 Z" fill="#F5B800" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+    <!-- Peeled corner flap -->
+    <path id="layer-peel-flap" d="M 86 14 V 32 Q 86 42 96 42 H 114 Z" fill="#FFFFFF" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+</svg>

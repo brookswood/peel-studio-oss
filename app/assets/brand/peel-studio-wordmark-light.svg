@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 128" width="460" height="128" role="img" aria-labelledby="wordmark-light-title wordmark-light-desc">
+  <title id="wordmark-light-title">Peel Studio Wordmark (Light Surface)</title>
+  <desc id="wordmark-light-desc">Horizontal Peel Studio logo with the peeled-layer mark and Primary Ink wordmark for light backgrounds.</desc>
+  <g id="peel-layer-stack">
+    <rect id="layer-back" x="14" y="36" width="74" height="74" rx="16" fill="#4F46E5" stroke="#111827" stroke-width="4"/>
+    <rect id="layer-middle" x="27" y="25" width="74" height="74" rx="16" fill="#FFFFFF" stroke="#111827" stroke-width="4"/>
+    <path id="layer-front" d="M 56 14 H 86 L 114 42 V 72 A 16 16 0 0 1 98 88 H 56 A 16 16 0 0 1 40 72 V 30 A 16 16 0 0 1 56 14 Z" fill="#F5B800" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+    <path id="layer-peel-flap" d="M 86 14 V 32 Q 86 42 96 42 H 114 Z" fill="#FFFFFF" stroke="#111827" stroke-width="4" stroke-linejoin="round"/>
+  </g>
+  <text id="wordmark-text" x="144" y="82" fill="#111827" font-family="'Plus Jakarta Sans', 'Outfit', system-ui, -apple-system, sans-serif" font-size="52" font-weight="700" letter-spacing="-0.02em">Peel Studio</text>
+</svg>

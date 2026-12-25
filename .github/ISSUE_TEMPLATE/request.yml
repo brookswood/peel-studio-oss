@@ -1,0 +1,54 @@
+name: Factory Work Request
+description: Submit a scoped work request for Peel Studio
+title: "[Request]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the work request below. A repository owner will review and apply the `factory` label to queue it.
+  - type: input
+    id: summary
+    attributes:
+      label: Summary
+      description: Concise one-line summary of the requested change or deliverable.
+      placeholder: e.g., Add SVG export option to editor toolbar
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What problem does this solve or what outcome is expected?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: Concrete, verifiable conditions that define when this request is complete.
+      placeholder: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
+    validations:
+      required: true
+  - type: textarea
+    id: scope_constraints
+    attributes:
+      label: Scope & Constraints
+      description: Explicit boundaries, non-goals, or technical/compliance constraints.
+    validations:
+      required: false
+  - type: dropdown
+    id: surface_area
+    attributes:
+      label: Surface / Area
+      description: Primary product or platform area affected.
+      options:
+        - Web
+        - iOS
+        - Backend
+        - Infrastructure / CI
+        - Design / Docs
+        - Other
+    validations:
+      required: true

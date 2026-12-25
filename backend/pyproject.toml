@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "peel-studio-backend"
+version = "0.1.0"
+description = "Peel Studio FastAPI authentication, tenant isolation, and quota service"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "google-auth>=2.35.0,<3.0.0",
+    "requests>=2.32.0,<3.0.0",
+    "argon2-cffi>=23.1.0,<26.0.0",
+    "httpx>=0.27.0,<1.0.0",
+    "Pillow>=10.4.0,<12.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx>=0.27.0,<1.0.0",
+    "pytest>=8.3.0,<9.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"

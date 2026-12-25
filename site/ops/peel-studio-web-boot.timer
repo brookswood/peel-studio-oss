@@ -1,0 +1,11 @@
+[Unit]
+Description=Ensure peel-studio-web starts after boot once tailscale0 IPv4 is ready
+
+[Timer]
+OnStartupSec=10s
+OnUnitInactiveSec=60s
+AccuracySec=5s
+Unit=peel-studio-web-boot.service
+
+[Install]
+WantedBy=timers.target

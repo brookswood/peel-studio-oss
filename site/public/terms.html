@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Terms of Service — Peel Studio</title>
+  <meta name="description" content="Terms of Service for Peel Studio, operated by Brooks Wood, covering peel.pvitt.com, the iOS app, TestFlight beta, and invited AI features.">
+  <style>
+    :root {
+      --backdrop: #F6F7F9;
+      --surface: #FFFFFF;
+      --ink: #111827;
+      --ink-body: #374151;
+      --muted: #6B7280;
+      --gold: #F5B800;
+      --gold-soft: #FEF9E7;
+      --indigo: #4F46E5;
+      --indigo-dark: #3730A3;
+      --indigo-soft: #EEF2FF;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-body);
+      background-color: var(--backdrop);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 100;
+      padding: 0.65rem 1rem;
+      background-color: var(--ink);
+      color: var(--surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      border-radius: 0.5rem;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+      outline: 3px solid var(--indigo);
+      outline-offset: 2px;
+    }
+
+    a {
+      color: var(--indigo);
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover {
+      color: var(--indigo-dark);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--indigo);
+      outline-offset: 2px;
+      border-radius: 0.25rem;
+    }
+
+    .site-header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 54rem;
+      margin: 0 auto;
+      padding: 0.875rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand:hover {
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 2rem;
+      height: 2rem;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .site-nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .site-nav a {
+      display: inline-block;
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+
+    .site-nav a:hover {
+      background-color: var(--backdrop);
+      color: var(--ink);
+    }
+
+    .site-nav a[aria-current="page"] {
+      background-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .page-main {
+      max-width: 54rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .doc-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 2.25rem 2.25rem 2.5rem;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+    }
+
+    .doc-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--gold-soft);
+      border: 1px solid var(--gold);
+      color: var(--ink);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font-size: 2rem;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .doc-meta {
+      margin: 0 0 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9375rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.5rem;
+    }
+
+    .doc-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .summary-box {
+      background-color: var(--backdrop);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 0.625rem;
+      padding: 1.125rem 1.25rem;
+      margin: 0 0 2rem;
+    }
+
+    .summary-box p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.96875rem;
+    }
+
+    .toc {
+      margin: 0 0 2rem;
+      padding: 1rem 1.25rem;
+      background-color: var(--indigo-soft);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+    }
+
+    .toc-title {
+      margin: 0 0 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+
+    .toc ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      columns: 2;
+      column-gap: 1.75rem;
+    }
+
+    .toc li {
+      margin: 0.25rem 0;
+      break-inside: avoid;
+      font-size: 0.9375rem;
+    }
+
+    section {
+      margin-top: 2rem;
+      scroll-margin-top: 5rem;
+    }
+
+    h2 {
+      margin: 0 0 0.75rem;
+      font-size: 1.3125rem;
+      line-height: 1.3;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      padding-top: 0.25rem;
+    }
+
+    p {
+      margin: 0 0 0.875rem;
+    }
+
+    ul {
+      margin: 0 0 1rem;
+      padding-left: 1.375rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    li strong {
+      color: var(--ink);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875em;
+      background-color: var(--backdrop);
+      border: 1px solid var(--border);
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.3rem;
+      color: var(--ink);
+    }
+
+    .site-footer {
+      max-width: 54rem;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 640px) {
+      .doc-card {
+        padding: 1.5rem 1.25rem 1.75rem;
+      }
+
+      h1 {
+        font-size: 1.625rem;
+      }
+
+      .toc ol {
+        columns: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/landing" aria-label="Peel Studio home">
+        <svg class="brand-mark" viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+          <rect x="14" y="36" width="74" height="74" rx="16" fill="#4F46E5" stroke="#111827" stroke-width="4" stroke-linejoin="round" />
+          <rect x="27" y="25" width="74" height="74" rx="16" fill="#FFFFFF" stroke="#111827" stroke-width="4" stroke-linejoin="round" />
+          <path d="M56 14 L86 14 L114 42 L114 72 A16 16 0 0 1 98 88 L56 88 A16 16 0 0 1 40 72 L40 30 A16 16 0 0 1 56 14 Z" fill="#F5B800" stroke="#111827" stroke-width="4" stroke-linejoin="round" />
+          <path d="M86 14 L86 32 Q86 42 96 42 L114 42 Z" fill="#FFFFFF" stroke="#111827" stroke-width="4" stroke-linejoin="round" />
+        </svg>
+        <span>Peel Studio</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="/landing">Home</a></li>
+          <li><a href="/privacy">Privacy Policy</a></li>
+          <li><a href="/terms" aria-current="page">Terms of Service</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-main">
+    <article class="doc-card" aria-labelledby="terms-title">
+      <div class="doc-eyebrow">Peel Studio Legal</div>
+      <h1 id="terms-title">Terms of Service</h1>
+      <div class="doc-meta">
+        <span><strong>Effective Date:</strong> December 25, 2026</span>
+        <span><strong>Operator:</strong> Brooks Wood</span>
+        <span><strong>Contact:</strong> <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></span>
+      </div>
+
+      <div class="summary-box">
+        <p><strong>Plain-English Summary:</strong> Peel Studio is an invite-only beta service operated by Brooks Wood and provided &ldquo;as is.&rdquo; You retain the rights you already own in your original designs and uploads, though there is no guarantee of ownership or intellectual property clearance for AI-generated outputs. You should export your work locally because we do not promise cloud save. Where private AI features are enabled, usage quotas and cost controls apply and you are responsible for reviewing AI outputs before use.</p>
+      </div>
+
+      <nav class="toc" aria-label="Table of contents">
+        <p class="toc-title">Contents</p>
+        <ol>
+          <li><a href="#acceptance">Acceptance &amp; Eligibility</a></li>
+          <li><a href="#beta-access">Invite-Only Beta &amp; Accounts</a></li>
+          <li><a href="#your-content">Your Content &amp; Intellectual Property</a></li>
+          <li><a href="#local-storage">Local Editing &amp; No Cloud Save Promise</a></li>
+          <li><a href="#ai-features">AI Features, Quotas &amp; Limitations</a></li>
+          <li><a href="#acceptable-use">Acceptable Use</a></li>
+          <li><a href="#service-ip">Peel Studio Rights &amp; Feedback</a></li>
+          <li><a href="#third-party">Third-Party Platforms &amp; Services</a></li>
+          <li><a href="#disclaimers">Beta Disclaimers &amp; Liability</a></li>
+          <li><a href="#termination-changes">Suspension, Changes &amp; Contact</a></li>
+        </ol>
+      </nav>
+
+      <section id="acceptance">
+        <h2>1. Acceptance &amp; Eligibility</h2>
+        <p>These Terms of Service (&ldquo;Terms&rdquo;) govern your access to and use of Peel Studio, including the website at <code>peel.pvitt.com</code>, the Peel Studio iOS application, TestFlight beta releases, and any invited backend features (collectively, the &ldquo;Service&rdquo;), operated by Brooks Wood (&ldquo;Peel Studio,&rdquo; &ldquo;we,&rdquo; or &ldquo;us&rdquo;).</p>
+        <p>By accessing or using the Service, you agree to these Terms and acknowledge our <a href="/privacy">Privacy Policy</a>. You must be at least 13 years old—or the minimum age required to consent to online services in your jurisdiction, if higher—to use the Service. If you do not agree to these Terms, do not use the Service.</p>
+      </section>
+
+      <section id="beta-access">
+        <h2>2. Invite-Only Beta &amp; Accounts</h2>
+        <p>Peel Studio is currently offered as a private, invite-only beta with no open public signup. Access requires an authorized account via Sign in with Apple (on iOS and TestFlight), an invited Google account on the web gateway (<code>peel.pvitt.com</code>) or private invited backend, or temporary evaluation access provided solely for Apple App Review.</p>
+        <ul>
+          <li><strong>Account Responsibility:</strong> Your beta access is personal to you. Do not share credentials, allowlist access, or active sessions with unauthorized third parties.</li>
+          <li><strong>Changes to Beta Access:</strong> Because Peel Studio is in beta, we may modify, pause, limit, or end features or beta access at any time without prior notice.</li>
+        </ul>
+      </section>
+
+      <section id="your-content">
+        <h2>3. Your Content &amp; Intellectual Property</h2>
+        <p>You retain the rights you already own in the original designs, layers, prompts, and images that you create or upload using Peel Studio (&ldquo;User Content&rdquo;). We do not claim ownership of your original User Content.</p>
+        <p><strong>AI-Generated Outputs:</strong> Peel Studio makes <strong>no guarantee of ownership, copyrightability, uniqueness, or third-party intellectual property clearance</strong> for any AI-generated output. You are solely responsible for evaluating whether an AI-generated output is suitable and legally cleared for your intended use.</p>
+        <p>To allow us to operate the Service for you, you grant Brooks Wood / Peel Studio a limited, non-exclusive, revocable, royalty-free license to process, transmit, transform, and display your User Content solely as necessary to provide the specific features you request (for example, rendering your edits or processing an AI generation request you initiate on an invited backend).</p>
+        <p>You represent and warrant that you have all necessary rights and permissions to upload and use any images, text, or other materials you submit to the Service, and that your User Content does not infringe or violate any third-party intellectual property, privacy, or publicity rights.</p>
+      </section>
+
+      <section id="local-storage">
+        <h2>4. Local Editing &amp; No Cloud Save Promise</h2>
+        <p>Peel Studio&rsquo;s web and iOS editor operates locally on your device or browser session unless you explicitly interact with a separate invited backend. <strong>We do not promise or guarantee cloud saving, automatic syncing, or permanent storage of your projects.</strong></p>
+        <p>You are solely responsible for exporting and backing up your work (such as saving PNG or SVG exports to your own device or storage). We are not responsible for any loss of unsaved or local project data caused by closing a browser tab, clearing site data, updating or uninstalling the app, or device failure.</p>
+      </section>
+
+      <section id="ai-features">
+        <h2>5. AI Features, Quotas &amp; Limitations</h2>
+        <p>Where you have been granted access to Peel Studio&rsquo;s locally hosted private invited AI backend (which uses Google Cloud for model inference and secret storage), AI-assisted graphic generation and image layer peeling are subject to the following terms:</p>
+        <ul>
+          <li><strong>Quotas &amp; Cost Controls:</strong> AI generation is subject to usage quotas, output limits, and overall budget controls. We may limit, reject, or temporarily pause AI requests when quotas or budget safeguards are reached.</li>
+          <li><strong>No Guarantees on AI Output:</strong> AI-generated outputs are probabilistic and may contain visual artifacts, inaccuracies, or elements similar to outputs generated for other users. Peel Studio makes no guarantee regarding ownership, accuracy, quality, uniqueness, copyrightability, or third-party intellectual property clearance of any AI-generated output.</li>
+          <li><strong>Your Responsibility:</strong> You are responsible for reviewing, editing, and verifying any AI-generated output before relying on, publishing, or using it commercially or publicly.</li>
+        </ul>
+      </section>
+
+      <section id="acceptable-use">
+        <h2>6. Acceptable Use</h2>
+        <p>You agree to use Peel Studio only for lawful purposes and in compliance with all applicable laws. You must not:</p>
+        <ul>
+          <li>Upload, generate, or distribute unlawful, infringing, defamatory, harassing, deceptive, or harmful content, or content that violates third-party copyrights, trademarks, or privacy rights.</li>
+          <li>Attempt to bypass authentication, invite allowlists, per-user data isolation, access controls, or AI usage quotas.</li>
+          <li>Access or attempt to access another user&rsquo;s projects, jobs, sessions, or account data.</li>
+          <li>Probe, scan, overload, disrupt, reverse-engineer, or interfere with the security or operation of the Service or its underlying infrastructure.</li>
+          <li>Use automated scripts or bots to scrape the Service or abuse AI generation features.</li>
+        </ul>
+      </section>
+
+      <section id="service-ip">
+        <h2>7. Peel Studio Rights &amp; Feedback</h2>
+        <p>The Service—including its software, interface design, branding, logos, and documentation—is owned by Brooks Wood and protected by applicable intellectual property laws. Except for the limited right to use the Service under these Terms, no license or ownership right in the Service is granted to you.</p>
+        <p>If you choose to share bug reports, suggestions, or beta feedback with us, you agree that we may use that feedback freely to improve Peel Studio without obligation or compensation to you.</p>
+      </section>
+
+      <section id="third-party">
+        <h2>8. Third-Party Platforms &amp; Services</h2>
+        <p>Peel Studio relies on third-party platforms and infrastructure, including Apple (TestFlight and Sign in with Apple), Google (Google Identity Services, and where the locally hosted private invited AI backend is enabled, Google Cloud for AI model inference and secret storage), and DigitalOcean (hosting for the web gateway and authentication service). Your use of Apple or Google services—including TestFlight beta builds—is also subject to their respective terms and policies. We are not responsible for outages or changes caused by third-party providers.</p>
+      </section>
+
+      <section id="disclaimers">
+        <h2>9. Beta Disclaimers &amp; Limitation of Liability</h2>
+        <p><strong>As-Is Beta Service:</strong> Peel Studio is provided during beta on an &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE&rdquo; basis. To the fullest extent permitted by applicable law, Brooks Wood disclaims all warranties of any kind, whether express, implied, or statutory, including implied warranties of merchantability, fitness for a particular purpose, non-infringement, availability, or error-free operation.</p>
+        <p><strong>Limitation of Liability:</strong> To the fullest extent permitted by applicable law, Brooks Wood will not be liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of data, designs, profits, revenue, or goodwill arising out of or related to your use of (or inability to use) the Service, even if advised of the possibility of such damages.</p>
+      </section>
+
+      <section id="termination-changes">
+        <h2>10. Suspension, Changes &amp; Contact</h2>
+        <p>You may stop using Peel Studio at any time by signing out, uninstalling the app, or requesting removal of your beta access. We may suspend or revoke your access to the Service at any time if you violate these Terms, pose a security or abuse risk, or if we modify or discontinue the beta.</p>
+        <p>We may update these Terms from time to time by posting the revised version at <a href="/terms">/terms</a> with an updated Effective Date. Continued use of the Service after updated Terms take effect means you accept the revised Terms.</p>
+        <p>For questions about these Terms, please contact Brooks Wood at <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>.</p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <span>&copy; 2026 Peel Studio &middot; Operated by Brooks Wood</span>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/landing">Home</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms" aria-current="page">Terms of Service</a>
+      <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>
+    </nav>
+  </footer>
+</body>
+</html>

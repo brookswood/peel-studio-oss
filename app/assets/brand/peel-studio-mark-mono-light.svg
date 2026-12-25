@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="mono-light-title mono-light-desc">
+  <title id="mono-light-title">Peel Studio Monochrome Mark (Light Ink)</title>
+  <desc id="mono-light-desc">Single-color Studio Surface peeled-layer mark for dark backgrounds.</desc>
+  <g id="peel-layer-stack" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Back layer visible L-edge -->
+    <path id="layer-back" d="M 27 36 H 20 A 6 6 0 0 0 14 42 V 94 A 16 16 0 0 0 30 110 H 72 A 16 16 0 0 0 88 94 V 88"/>
+    <!-- Middle layer visible L-edge -->
+    <path id="layer-middle" d="M 40 25 H 33 A 6 6 0 0 0 27 31 V 83 A 16 16 0 0 0 43 99 H 85 A 16 16 0 0 0 101 83 V 77"/>
+    <!-- Front layer solid Studio Surface with peeled corner -->
+    <path id="layer-front" d="M 56 14 H 86 L 114 42 V 72 A 16 16 0 0 1 98 88 H 56 A 16 16 0 0 1 40 72 V 30 A 16 16 0 0 1 56 14 Z" fill="#FFFFFF"/>
+    <!-- Peeled corner flap -->
+    <path id="layer-peel-flap" d="M 86 14 V 32 Q 86 42 96 42 H 114 Z" fill="#111827"/>
+  </g>
+</svg>

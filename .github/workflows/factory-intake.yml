@@ -1,0 +1,141 @@
+name: Factory Intake
+
+on:
+  issues:
+    types: [labeled, edited, reopened, closed, unlabeled]
+
+permissions: {}
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Process issue intake state
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          QUEUED_LABEL = "factory:queued"
+          BLOCKING_LABELS = {
+              "factory:queued",
+              "factory:running",
+          }
+          CLEAR_ON_QUEUE_LABELS = (
+              "factory:blocked",
+              "factory:review",
+          )
+
+          def api_request(method, url, token, payload=None, ignore_statuses=()):
+              data = None if payload is None else json.dumps(payload).encode("utf-8")
+              req = urllib.request.Request(
+                  url,
+                  data=data,
+                  method=method,
+                  headers={
+                      "Accept": "application/vnd.github+json",
+                      "Authorization": f"Bearer {token}",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                      "Content-Type": "application/json",
+                  },
+              )
+              try:
+                  with urllib.request.urlopen(req) as resp:
+                      return resp.status, resp.read().decode("utf-8")
+              except urllib.error.HTTPError as err:
+                  if err.code in ignore_statuses:
+                      return err.code, err.read().decode("utf-8", errors="replace")
+                  raise
+
+          def ensure_queued_label(api_base, repo, token):
+              api_request(
+                  "POST",
+                  f"{api_base}/repos/{repo}/labels",
+                  token,
+                  payload={
+                      "name": QUEUED_LABEL,
+                      "color": "fbca04",
+                      "description": "Queued for factory intake",
+                  },
+                  ignore_statuses=(404, 422),
+              )
+
+          def remove_label(api_base, repo, issue_number, label_name, token):
+              encoded = urllib.parse.quote(label_name, safe="")
+              api_request(
+                  "DELETE",
+                  f"{api_base}/repos/{repo}/issues/{issue_number}/labels/{encoded}",
+                  token,
+                  ignore_statuses=(404,),
+              )
+
+          def add_queued_label(api_base, repo, issue_number, existing_labels, token):
+              ensure_queued_label(api_base, repo, token)
+              api_request(
+                  "POST",
+                  f"{api_base}/repos/{repo}/issues/{issue_number}/labels",
+                  token,
+                  payload={"labels": [QUEUED_LABEL]},
+              )
+              for stale_label in CLEAR_ON_QUEUE_LABELS:
+                  if stale_label in existing_labels:
+                      remove_label(api_base, repo, issue_number, stale_label, token)
+
+          def remove_queued_label(api_base, repo, issue_number, token):
+              remove_label(api_base, repo, issue_number, QUEUED_LABEL, token)
+
+          def main():
+              event_path = os.environ["GITHUB_EVENT_PATH"]
+              repo = os.environ["GITHUB_REPOSITORY"]
+              token = os.environ["GITHUB_TOKEN"]
+              api_base = os.environ.get("GITHUB_API_URL", "https://api.github.com").rstrip("/")
+              expected_owner = (os.environ.get("GITHUB_REPOSITORY_OWNER") or "").strip()
+              if not expected_owner and "/" in repo:
+                  expected_owner = repo.split("/", 1)[0].strip()
+              if not expected_owner:
+                  return
+
+              with open(event_path, "r", encoding="utf-8") as fh:
+                  event = json.load(fh)
+
+              action = event.get("action")
+              issue = event.get("issue") or {}
+              issue_number = issue.get("number")
+              if not issue_number:
+                  return
+
+              label_name = (event.get("label") or {}).get("name")
+              sender_login = ((event.get("sender") or {}).get("login") or "").lower()
+              issue_state = issue.get("state")
+              existing_labels = {
+                  lbl.get("name")
+                  for lbl in (issue.get("labels") or [])
+                  if isinstance(lbl, dict) and lbl.get("name")
+              }
+
+              if action == "labeled":
+                  if (
+                      label_name == "factory"
+                      and sender_login == expected_owner.lower()
+                      and issue_state == "open"
+                      and not (existing_labels & BLOCKING_LABELS)
+                  ):
+                      add_queued_label(api_base, repo, issue_number, existing_labels, token)
+              elif action == "edited":
+                  remove_queued_label(api_base, repo, issue_number, token)
+              elif action == "unlabeled":
+                  if label_name == "factory":
+                      remove_queued_label(api_base, repo, issue_number, token)
+              elif action in ("closed", "reopened"):
+                  remove_queued_label(api_base, repo, issue_number, token)
+
+          if __name__ == "__main__":
+              main()
+          PY

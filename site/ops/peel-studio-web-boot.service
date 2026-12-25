@@ -1,0 +1,11 @@
+[Unit]
+Description=Start peel-studio-web container once tailscale0 IPv4 is ready
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I %h/.local/libexec/peel-studio/peel_studio_web_boot.py
+TimeoutStartSec=30s
+LimitCORE=0
+UMask=0077
+NoNewPrivileges=yes

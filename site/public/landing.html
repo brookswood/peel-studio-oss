@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peel Studio — Fast layered graphic editor</title>
+  <meta name="description" content="Peel Studio is a fast layered graphic editor for solo creators and lean marketers. Start with social canvas presets, edit live typography, vector shapes, effects, and artwork layers, and export crisp PNG or SVG.">
+  <meta name="theme-color" content="#F6F7F9">
+  <link rel="icon" type="image/svg+xml" href="/site/assets/peel-studio-mark.svg">
+  <link rel="stylesheet" href="/site/css/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand-link" href="/landing" aria-label="Peel Studio home">
+        <img
+          class="brand-link__wordmark"
+          src="/site/assets/peel-studio-wordmark-light.svg"
+          alt="Peel Studio"
+          width="150"
+          height="42"
+        >
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__links">
+          <li><a class="site-nav__link" href="#studio">Studio</a></li>
+          <li><a class="site-nav__link" href="#formats">Formats</a></li>
+          <li><a class="site-nav__link" href="/privacy">Privacy</a></li>
+          <li><a class="site-nav__link" href="/terms">Terms</a></li>
+        </ul>
+        <button type="button" class="btn btn-primary btn-sm" data-open-signin>
+          Sign in
+        </button>
+      </nav>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <ul class="mobile-drawer__list">
+      <li><a class="mobile-drawer__link" href="#studio" data-close-drawer>Studio</a></li>
+      <li><a class="mobile-drawer__link" href="#formats" data-close-drawer>Formats</a></li>
+      <li><a class="mobile-drawer__link" href="/privacy" data-close-drawer>Privacy</a></li>
+      <li><a class="mobile-drawer__link" href="/terms" data-close-drawer>Terms</a></li>
+    </ul>
+    <button type="button" class="btn btn-primary mobile-drawer__cta" data-open-signin data-close-drawer>
+      Sign in with Google
+    </button>
+  </nav>
+
+  <main id="main-content">
+    <!-- Hero: Editorial Copy + Interactive ZEST Layered Poster -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <div class="beta-pill">
+            <span class="beta-pill__dot" aria-hidden="true"></span>
+            <span>Private Beta · Invite-Only</span>
+          </div>
+
+          <h1 class="hero__title" id="hero-heading">
+            Design every graphic in <span class="hero__title-accent">editable layers.</span>
+          </h1>
+
+          <p class="hero__lead">
+            Start from social and canvas presets, arrange editable text, vector shapes, effects, and artwork layers on a fast interactive canvas, and export crisp PNG or SVG files.
+          </p>
+
+          <div class="hero__actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-signin>
+              Sign in with Google
+            </button>
+            <button type="button" class="btn btn-secondary btn-lg" id="hero-peel-trigger">
+              Peel the poster
+            </button>
+          </div>
+
+          <p class="hero__note">
+            Invite-only web beta for approved Google accounts. Projects stay editable in the browser with direct PNG and SVG export.
+          </p>
+        </div>
+
+        <!-- Interactive Layered Studio Demo -->
+        <div class="studio-window" aria-label="Interactive layered poster preview">
+          <div class="studio-window__bar">
+            <div class="studio-window__file">
+              <img
+                class="studio-window__mark"
+                src="/site/assets/peel-studio-mark.svg"
+                alt=""
+                width="18"
+                height="18"
+              >
+              <span class="studio-window__filename">zest-poster.peel</span>
+              <span class="studio-window__dims">1080 × 1350</span>
+            </div>
+
+            <div class="studio-window__controls">
+              <button
+                type="button"
+                class="tool-chip"
+                id="toggle-peel-btn"
+                aria-pressed="false"
+              >
+                Peel layers
+              </button>
+              <button
+                type="button"
+                class="tool-chip"
+                id="reset-poster-btn"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-window__body">
+            <div class="artboard-stage">
+              <div class="artboard-frame">
+                <svg
+                  id="zest-poster-svg"
+                  class="poster-svg"
+                  viewBox="0 0 400 500"
+                  role="img"
+                  aria-label="Interactive ZEST citrus poster with five selectable layers: Backdrop Arch, Citrus Slices, Botanical Leaves, ZEST Typography, and Fresh Peel Badge"
+                >
+                  <defs>
+                    <clipPath id="poster-clip">
+                      <rect x="0" y="0" width="400" height="500" rx="6"/>
+                    </clipPath>
+                  </defs>
+
+                  <!-- Base paper surface -->
+                  <rect x="0" y="0" width="400" height="500" rx="6" fill="#FFFBF0"/>
+
+                  <!-- Reorderable artwork layers container -->
+                  <g id="poster-layers" clip-path="url(#poster-clip)">
+                    <!-- Layer 1: Backdrop Arch & Geometry -->
+                    <g
+                      class="poster-layer"
+                      data-layer-id="backdrop"
+                      data-name="Studio Arch"
+                      data-kind="Shape"
+                      data-swatch="#4F46E5"
+                      data-box="24,24,352,452"
+                    >
+                      <rect x="24" y="24" width="352" height="452" rx="14" fill="#FEF3C7" opacity="0.55"/>
+                      <path d="M 48 452 V 205 A 152 152 0 0 1 352 205 V 452 Z" fill="#4F46E5"/>
+                      <circle cx="114" cy="116" r="54" fill="#FDBA74"/>
+                      <path d="M 48 398 H 352" stroke="#FFFBF0" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>
+                      <circle cx="332" cy="426" r="6" fill="#F5B800"/>
+                      <circle cx="312" cy="426" r="6" fill="#FFFBF0"/>
+                    </g>
+
+                    <!-- Layer 2: Botanical Leaves -->
+                    <g
+                      class="poster-layer"
+                      data-layer-id="botanical"
+                      data-name="Citrus Leaves"
+                      data-kind="Vector"
+                      data-swatch="#10B981"
+                      data-box="62,130,278,242"
+                    >
+                      <path d="M 118 228 C 68 188, 66 138, 128 138 C 166 138, 184 186, 152 232 Z" fill="#10B981" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
+                      <path d="M 124 148 C 122 178, 130 206, 146 226" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M 274 218 C 322 176, 344 196, 330 248 C 318 292, 274 294, 250 264 Z" fill="#059669" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
+                      <path d="M 322 210 C 300 228, 282 246, 260 260" fill="none" stroke="#111827" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M 116 322 C 80 338, 76 372, 118 368 C 152 364, 168 338, 154 316 Z" fill="#34D399" stroke="#111827" stroke-width="3.5" stroke-linejoin="round"/>
+                      <circle cx="88" cy="286" r="6" fill="#F5B800" stroke="#111827" stroke-width="2.5"/>
+                      <circle cx="322" cy="316" r="8" fill="#FEF08A" stroke="#111827" stroke-width="2.5"/>
+                    </g>
+
+                    <!-- Layer 3: Illustrated Citrus Slices -->
+                    <g
+                      class="poster-layer"
+                      data-layer-id="citrus"
+                      data-name="Citrus Slice"
+                      data-kind="Vector"
+                      data-swatch="#F5B800"
+                      data-box="102,162,202,206"
+                    >
+                      <!-- Back blood-orange half -->
+                      <circle cx="238" cy="296" r="64" fill="#FB923C" stroke="#111827" stroke-width="3.5"/>
+                      <circle cx="238" cy="296" r="53" fill="#FFFBF0"/>
+                      <circle cx="238" cy="296" r="46" fill="#F43F5E"/>
+                      <path d="M 238 250 V 342 M 192 296 H 284 M 206 264 L 270 328 M 270 264 L 206 328" stroke="#FFFBF0" stroke-width="3.5"/>
+                      <circle cx="238" cy="296" r="7" fill="#FFFBF0"/>
+
+                      <!-- Hero Peel Gold citrus wheel -->
+                      <circle cx="182" cy="244" r="78" fill="#F5B800" stroke="#111827" stroke-width="4"/>
+                      <circle cx="182" cy="244" r="66" fill="#FFFBF0"/>
+                      <circle cx="182" cy="244" r="58" fill="#F5B800"/>
+                      <!-- Citrus segments -->
+                      <path d="M 182 186 V 302 M 124 244 H 240 M 141 203 L 223 285 M 223 203 L 141 285" stroke="#FFFBF0" stroke-width="4.5" stroke-linecap="round"/>
+                      <circle cx="182" cy="244" r="10" fill="#FFFBF0"/>
+                      <!-- Editorial highlight arcs -->
+                      <path d="M 136 206 A 56 56 0 0 1 174 190" fill="none" stroke="#FEF9C3" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+
+                    <!-- Layer 4: Editorial Typography -->
+                    <g
+                      class="poster-layer"
+                      data-layer-id="typography"
+                      data-name="ZEST Headline"
+                      data-kind="Live Type"
+                      data-swatch="#111827"
+                      data-box="54,54,292,390"
+                    >
+                      <text x="64" y="102" fill="#111827" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" letter-spacing="0.18em">COLD-PRESSED · ISSUE 04</text>
+                      <text x="200" y="418" text-anchor="middle" fill="#FFFFFF" stroke="#111827" stroke-width="3" paint-order="stroke" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="88" font-weight="900" letter-spacing="-0.04em">ZEST</text>
+                      <text x="200" y="444" text-anchor="middle" fill="#E0E7FF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.16em">EDITABLE VECTOR POSTER</text>
+                    </g>
+
+                    <!-- Layer 5: Floating Peel Sticker Badge -->
+                    <g
+                      class="poster-layer"
+                      data-layer-id="sticker"
+                      data-name="Fresh Peel Tag"
+                      data-kind="Sticker"
+                      data-swatch="#F5B800"
+                      data-box="252,48,112,72"
+                    >
+                      <g transform="rotate(6 308 84)">
+                        <rect x="256" y="54" width="104" height="58" rx="14" fill="#F5B800" stroke="#111827" stroke-width="3.5"/>
+                        <text x="308" y="80" text-anchor="middle" fill="#111827" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13" font-weight="900" letter-spacing="0.06em">FRESH</text>
+                        <text x="308" y="98" text-anchor="middle" fill="#111827" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.08em">100% LAYERED</text>
+                      </g>
+                    </g>
+                  </g>
+
+                  <!-- Dynamic Studio Indigo Selection Overlay -->
+                  <g id="selection-overlay" pointer-events="none">
+                    <line id="sel-rot-stem" x1="203" y1="162" x2="203" y2="144" stroke="#4F46E5" stroke-width="1.75"/>
+                    <circle id="sel-rot-knob" cx="203" cy="141" r="4.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+                    <rect id="sel-box" x="102" y="162" width="202" height="206" fill="none" stroke="#4F46E5" stroke-width="1.75"/>
+                    <rect id="sel-h-tl" x="98" y="158" width="8" height="8" rx="1.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.75"/>
+                    <rect id="sel-h-tc" x="199" y="158" width="8" height="8" rx="1.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.75"/>
+                    <rect id="sel-h-tr" x="300" y="158" width="8" height="8" rx="1.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.75"/>
+                    <rect id="sel-h-ml" x="98" y="261" width="8" height="8" rx="1.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.75"/>
+                    <rect id="sel-h-mr" x="300" y="261" width="8" height="8" rx="1.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.75"/>
+                    <rect id="sel-h-bl" x="98" y="364" width="8" height="8" rx="1.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.75"/>
+                    <rect id="sel-h-bc" x="199" y="364" width="8" height="8" rx="1.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.75"/>
+                    <rect id="sel-h-br" x="300" y="364" width="8" height="8" rx="1.5" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.75"/>
+                    <g id="sel-tag-group" transform="translate(102, 376)">
+                      <rect id="sel-tag-bg" x="0" y="0" width="124" height="20" rx="5" fill="#4F46E5"/>
+                      <text id="sel-tag-text" x="8" y="13.5" fill="#FFFFFF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700">Citrus Slice · 202×206</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <p class="artboard-hint">Click any layer on the poster or toggle, reorder, and peel in the inspector.</p>
+            </div>
+
+            <!-- Interactive Layers Inspector -->
+            <aside class="inspector" aria-label="Layer inspector">
+              <div class="inspector__header">
+                <h2 class="inspector__title">Layers</h2>
+                <span class="inspector__count" id="layer-visible-count" aria-live="polite">5 / 5 visible</span>
+              </div>
+
+              <ul class="layer-list" id="layer-list">
+                <!-- Populated & synced by /site/js/landing.js -->
+              </ul>
+
+              <div class="inspector__readout">
+                <p class="inspector__readout-label" id="selected-layer-summary">Selected: Citrus Slice (Vector)</p>
+                <div class="inspector__coords">
+                  <div class="coord-cell"><span>X</span><strong id="coord-x">102</strong></div>
+                  <div class="coord-cell"><span>Y</span><strong id="coord-y">162</strong></div>
+                  <div class="coord-cell"><span>W</span><strong id="coord-w">202</strong></div>
+                  <div class="coord-cell"><span>H</span><strong id="coord-h">206</strong></div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Feature Showcase -->
+    <section class="section section--surface" id="studio" aria-labelledby="studio-heading">
+      <div class="container">
+        <span class="section-eyebrow">Built for fast iteration</span>
+        <h2 class="section-heading" id="studio-heading">Every piece stays movable—never baked flat.</h2>
+        <p class="section-sub">
+          Peel Studio keeps your canvas light and direct, giving solo creators and lean marketers real layer control without dense desktop toolbars.
+        </p>
+
+        <div class="editorial-stack">
+          <!-- Band 01 -->
+          <div class="editorial-band">
+            <div class="editorial-band__copy">
+              <span class="editorial-band__num">01 · LAYER CONTROL</span>
+              <h3 class="editorial-band__title">Reorder, hide, nudge, and blend in two taps.</h3>
+              <p class="editorial-band__text">
+                Select any shape, artwork layer, or text block directly on the artboard. Adjust opacity, blend modes, effects, and stacking order while you polish the focal point.
+              </p>
+              <ul class="detail-list">
+                <li class="detail-pill">Direct canvas selection</li>
+                <li class="detail-pill">Z-order &amp; visibility</li>
+                <li class="detail-pill">Opacity, effects &amp; blend modes</li>
+              </ul>
+            </div>
+
+            <div class="editorial-band__visual">
+              <div class="specimen-card" aria-hidden="true">
+                <div class="specimen-inspector">
+                  <div class="specimen-row">
+                    <span class="specimen-label">Layer</span>
+                    <span class="specimen-code">Citrus Slice · Vector</span>
+                  </div>
+                  <div class="specimen-row">
+                    <span class="specimen-label">Opacity</span>
+                    <div class="specimen-slider">
+                      <div class="specimen-slider__fill"></div>
+                      <div class="specimen-slider__knob"></div>
+                    </div>
+                    <span class="specimen-code">82%</span>
+                  </div>
+                  <div class="specimen-row">
+                    <span class="specimen-label">Blend</span>
+                    <span class="specimen-code">Normal</span>
+                  </div>
+                  <div class="specimen-row">
+                    <span class="specimen-label">Transform</span>
+                    <span class="specimen-code">W 202 · H 206 · 0°</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Band 02 -->
+          <div class="editorial-band editorial-band--flip">
+            <div class="editorial-band__copy">
+              <span class="editorial-band__num">02 · LIVE TYPE &amp; SHAPES</span>
+              <h3 class="editorial-band__title">Rewrite headlines and recolor vectors on the fly.</h3>
+              <p class="editorial-band__text">
+                Update dates, test bolder headlines, or swap palette accents without rebuilding from scratch. Edit live text, tweak fills, strokes, and effects, and arrange crisp vector shapes that scale cleanly.
+              </p>
+              <ul class="detail-list">
+                <li class="detail-pill">Editable headlines</li>
+                <li class="detail-pill">Vector fills &amp; strokes</li>
+                <li class="detail-pill">Effects &amp; alignment guides</li>
+              </ul>
+            </div>
+
+            <div class="editorial-band__visual">
+              <div class="specimen-card" aria-hidden="true">
+                <div class="specimen-type-box">
+                  <span class="specimen-type-box__handle specimen-type-box__handle--tl"></span>
+                  <span class="specimen-type-box__handle specimen-type-box__handle--tr"></span>
+                  <span class="specimen-type-box__handle specimen-type-box__handle--bl"></span>
+                  <span class="specimen-type-box__handle specimen-type-box__handle--br"></span>
+                  <div class="specimen-type-sample">Summer Drop · 04</div>
+                  <div class="specimen-type-bar">
+                    <span class="specimen-code">Bold · 72px</span>
+                    <span class="specimen-code">-0.03em</span>
+                    <span class="swatch-dot" style="background:#111827"></span>
+                    <span class="swatch-dot" style="background:#F5B800"></span>
+                    <span class="swatch-dot" style="background:#4F46E5"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Band 03 -->
+          <div class="editorial-band">
+            <div class="editorial-band__copy">
+              <span class="editorial-band__num">03 · WEB STUDIO WORKFLOW</span>
+              <h3 class="editorial-band__title">From canvas preset to layered export in three steps.</h3>
+              <p class="editorial-band__text">
+                Pick a social or custom canvas size, compose with editable typography, shapes, effects, and artwork layers, and export crisp PNG or SVG files straight from the browser.
+              </p>
+              <ul class="detail-list">
+                <li class="detail-pill">Social &amp; canvas presets</li>
+                <li class="detail-pill">Interactive layer stack</li>
+                <li class="detail-pill">Direct PNG &amp; SVG export</li>
+              </ul>
+            </div>
+
+            <div class="editorial-band__visual">
+              <div class="specimen-card">
+                <div class="workflow-strip">
+                  <div class="workflow-step">
+                    <span class="workflow-step__index">1</span>
+                    <h4 class="workflow-step__title">Pick a preset</h4>
+                    <p class="workflow-step__desc">Start on a 1:1, 4:5, 9:16, 16:9, or custom canvas.</p>
+                  </div>
+                  <div class="workflow-step">
+                    <span class="workflow-step__index">2</span>
+                    <h4 class="workflow-step__title">Build in layers</h4>
+                    <p class="workflow-step__desc">Edit live text, vector shapes, effects, and artwork on the artboard.</p>
+                  </div>
+                  <div class="workflow-step">
+                    <span class="workflow-step__index">3</span>
+                    <h4 class="workflow-step__title">Export clean</h4>
+                    <p class="workflow-step__desc">Download crisp PNG or editable SVG files in one click.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Format & Export Specimen Strip -->
+    <section class="section section--backdrop" id="formats" aria-labelledby="formats-heading">
+      <div class="container formats-layout">
+        <div>
+          <span class="section-eyebrow">Ready to publish</span>
+          <h2 class="section-heading" id="formats-heading">Sized for every social canvas.</h2>
+          <p class="section-sub">
+            Switch between square, portrait, story, and landscape artboards without losing crisp vector edges. Export high-resolution PNG for instant posting or clean SVG to keep editing.
+          </p>
+
+          <div class="export-badges">
+            <span class="export-badge">
+              <span class="export-badge__ext">PNG</span>
+              <span>Crisp raster export</span>
+            </span>
+            <span class="export-badge">
+              <span class="export-badge__ext">SVG</span>
+              <span>Editable vector export</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="ratio-gallery" aria-label="Supported social aspect ratios">
+          <div class="ratio-item">
+            <div class="ratio-box ratio-box--1-1"><span class="ratio-box__label">1:1</span></div>
+            <span class="ratio-item__caption">Feed Square</span>
+          </div>
+          <div class="ratio-item">
+            <div class="ratio-box ratio-box--4-5"><span class="ratio-box__label">4:5</span></div>
+            <span class="ratio-item__caption">Portrait Post</span>
+          </div>
+          <div class="ratio-item">
+            <div class="ratio-box ratio-box--9-16"><span class="ratio-box__label">9:16</span></div>
+            <span class="ratio-item__caption">Vertical Story</span>
+          </div>
+          <div class="ratio-item">
+            <div class="ratio-box ratio-box--16-9"><span class="ratio-box__label">16:9</span></div>
+            <span class="ratio-item__caption">Wide Banner</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Honest Invite-Only Beta Callout -->
+    <section class="beta-callout" aria-labelledby="beta-callout-heading">
+      <div class="container">
+        <div class="beta-callout__card">
+          <div>
+            <img
+              class="beta-callout__wordmark"
+              src="/site/assets/peel-studio-wordmark-dark.svg"
+              alt="Peel Studio"
+              width="136"
+              height="38"
+            >
+            <h2 class="beta-callout__title" id="beta-callout-heading">Invited to the Peel Studio beta?</h2>
+            <p class="beta-callout__text">
+              Sign in with your approved Google account to open the web layered editor. Separate AI features are limited to separately invited private AI accounts and are not included in the web editor.
+            </p>
+          </div>
+
+          <div class="beta-callout__actions">
+            <button type="button" class="btn btn-primary btn-lg" data-open-signin>
+              Sign in with Google
+            </button>
+            <p class="beta-callout__meta">Invite-only · Google account required</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="brand-link" href="/landing" aria-label="Peel Studio home">
+          <img
+            class="site-footer__wordmark"
+            src="/site/assets/peel-studio-wordmark-light.svg"
+            alt="Peel Studio"
+            width="120"
+            height="34"
+          >
+        </a>
+        <p class="site-footer__tagline">Fast layered graphic editor for PNG &amp; SVG.</p>
+      </div>
+
+      <ul class="site-footer__nav" aria-label="Footer navigation">
+        <li><a class="site-footer__link" href="/landing">Home</a></li>
+        <li><a class="site-footer__link" href="/privacy">Privacy Policy</a></li>
+        <li><a class="site-footer__link" href="/terms">Terms of Service</a></li>
+      </ul>
+
+      <p class="site-footer__copy">&copy; Peel Studio</p>
+    </div>
+  </footer>
+
+  <!-- Accessible Google Sign-In Modal Dialog -->
+  <div class="modal-backdrop" id="signin-modal" hidden>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="signin-dialog-title"
+      aria-describedby="signin-dialog-desc"
+      tabindex="-1"
+    >
+      <div class="modal-dialog__top">
+        <img
+          class="modal-dialog__mark"
+          src="/site/assets/peel-studio-mark.svg"
+          alt=""
+          width="36"
+          height="36"
+        >
+        <button
+          type="button"
+          class="modal-dialog__close"
+          id="signin-close-btn"
+          aria-label="Close sign-in dialog"
+        >
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <h2 class="modal-dialog__title" id="signin-dialog-title">Sign in to Peel Studio</h2>
+      <p class="modal-dialog__desc" id="signin-dialog-desc">
+        Private beta access is limited to invited Google accounts. Sign in to launch the editor.
+      </p>
+
+      <div class="signin-stage">
+        <div class="signin-loading" id="signin-loading" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="signin-loading-text">Loading Google Sign-In…</span>
+        </div>
+        <div class="gsi-mount" id="gsi-button-container" hidden></div>
+      </div>
+
+      <div class="signin-alert" id="signin-alert" role="alert" aria-live="assertive" hidden>
+        <p class="signin-alert__text" id="signin-alert-text"></p>
+        <button type="button" class="btn btn-secondary btn-sm" id="signin-retry-btn">
+          Try again
+        </button>
+      </div>
+
+      <p class="modal-dialog__legal">
+        By signing in, you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.
+      </p>
+    </div>
+  </div>
+
+  <script src="/site/js/landing.js" defer></script>
+</body>
+</html>

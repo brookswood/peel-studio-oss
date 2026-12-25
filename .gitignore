@@ -1,0 +1,80 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+auth.json
+antigravity-oauth-token*
+secrets/
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+*.jks
+*.keystore
+*.cer
+*.crt
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Python / FastAPI / Pytest
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/ephemeral/
+app/macos/Flutter/ephemeral/
+
+# Xcode / macOS user state
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+DerivedData/
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Web / Static Site Build Outputs
+site/build/
+site/dist/
+site/.cache/
+node_modules/
+
+# Local / Private Configs
+visualizer/.env
+visualizer/*.log
+mac/asc-config.json
+mac/*.json
+!mac/asc-config.example.json
+mac/*.p8
+mac/*.mobileprovision
+mac/ExportOptions.local.plist
+mac/receipts/

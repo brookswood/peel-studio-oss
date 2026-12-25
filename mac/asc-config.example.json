@@ -1,0 +1,13 @@
+{
+  "bundle_id": "com.peelstudio.app",
+  "team_id": "REPLACE_WITH_LOCAL_APPLE_TEAM_ID",
+  "asc_app_id": "REPLACE_WITH_LOCAL_ASC_APP_APPLE_ID",
+  "asc_key_id": "REPLACE_WITH_LOCAL_ASC_API_KEY_ID",
+  "asc_issuer_id": "REPLACE_WITH_LOCAL_ASC_API_ISSUER_ID",
+  "asc_private_key_path": "mac/AuthKey_REPLACE_WITH_LOCAL_ASC_API_KEY_ID.p8",
+  "marketing_version": "1.0",
+  "distribution_channel": "internal_testflight_only",
+  "google_reversed_client_id": "",
+  "peel_api_base_url": "",
+  "peel_google_client_id": ""
+}

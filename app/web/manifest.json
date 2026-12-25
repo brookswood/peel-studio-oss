@@ -1,0 +1,19 @@
+{
+  "name": "Peel Studio",
+  "short_name": "Peel Studio",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F6F7F9",
+  "theme_color": "#111827",
+  "description": "Peel any idea or image into editable layers.",
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "assets/assets/brand/peel-studio-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

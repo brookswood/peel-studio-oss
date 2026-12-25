@@ -1,0 +1,38 @@
+name: peel_studio
+description: Peel Studio layered vector & creative editor
+publish_to: 'none'
+
+# iOS Versioning Policy:
+# CFBundleShortVersionString stays fixed at 1.0 forever.
+# Only the build number (+1, +2, ...) increments monotonically per TestFlight upload.
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  http: ^1.2.2
+  flutter_secure_storage: ^10.0.0
+  google_sign_in: ^6.2.1
+  google_sign_in_web: ^0.12.4+4
+  sign_in_with_apple: 8.2.0
+  image_picker: ^1.1.2
+  image: ^4.3.0
+  share_plus: ^10.1.4
+  shared_preferences: ^2.3.2
+  url_launcher: ^6.3.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand/
